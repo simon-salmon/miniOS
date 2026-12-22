@@ -1,6 +1,6 @@
 # miniOS
 
-**v0.2.0-beta** · A Python terminal simulator with 12 commands and a temporary user profile.
+**v0.2.1-beta** · A Python terminal simulator with 12 commands and a temporary user profile.
 
 I built miniOS to practise Python functions, input validation and control flow. Try changing the username and watch the prompt change on the next line.
 
@@ -14,9 +14,10 @@ The demo starts as **simon** with password **1234**. Input is visible on screen.
 
 ```text
 simon@miniOS>> os.user.change
-Enter your password (1/6): 1234
-Enter new username (1/6): Hawk_1
-Confirm new username (1/6): Hawk_1
+Enter your password (1 out of 3 tries): 1234
+Success
+Enter the intended value: Hawk_1
+Confirm the entered value (1 out of 3 tries): Hawk_1
 Success.
 Hawk_1@miniOS>> os.user
 The user is Hawk_1.
@@ -50,7 +51,7 @@ Commands ignore case and surrounding spaces. Passwords and confirmation inputs a
 2. Enter a valid replacement. Usernames accept 3–16 letters, numbers or underscores with at least one letter or number. New passwords need at least eight characters with uppercase, lowercase and a digit.
 3. Repeat the replacement exactly. Confirmation starts at attempt one even if you corrected several invalid entries.
 
-Each step allows six attempts. Exhausting any step cancels the change and keeps the previous profile. Only the simulated profile changes. Your computer account stays untouched.
+Each step allows three attempts. Exhausting any step cancels the change and keeps the previous profile. Only the simulated profile changes. Your computer account stays untouched.
 
 ## Tests
 

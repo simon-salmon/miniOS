@@ -1,9 +1,11 @@
 from datetime import datetime
 import os
 
-VERSION = "0.2"
+VERSION = "0.2.1"
 KERNEL_VERSION = "20/12/26"
-MAX_ATTEMPTS = 6
+MAX_ATTEMPTS = 3
+WIDTH = 46
+SEPARATOR = "=" * WIDTH
 
 def main():
     command = ""
@@ -52,17 +54,33 @@ def main():
 def os_info(version, kernel_version, update=False):
     if not update:
         return(
-            f"OS version {version} BETA\n"
-            f"Kernel build version {kernel_version}"
+            f"{SEPARATOR}\n"
+            f"{'miniOS INFORMATION'.center(WIDTH)}\n"
+            f"{SEPARATOR}\n"
+            "\n"
+            f"  OS Version       {version}\n"
+            "  Release          BETA\n"
+            f"  Kernel Build     {kernel_version}\n"
+            "\n"
+            f"{SEPARATOR}\n"
             )
-    return "No update found."
+    return (
+        f"{SEPARATOR}\n"
+        f"{'miniOS UPDATE'.center(WIDTH)}\n"
+        f"{SEPARATOR}\n"
+        "\n"
+        f"Current version  {version} BETA\n"
+        "Status           No updates found.\n"
+        "\n"
+        f"{SEPARATOR}\n"
+    )
 
 def os_settings():
     return(
         "\n"
-        "==============================================\n"
-        "               miniOS SETTINGS\n"
-        "==============================================\n"
+        f"{SEPARATOR}\n"
+        f"{'miniOS SETTINGS'.center(WIDTH)}\n"
+        f"{SEPARATOR}\n"
         "\n"
         "ACCOUNT SETTINGS\n"
         "  os.user.change           Change username\n"
@@ -84,7 +102,7 @@ def os_settings():
         "  Confirmation required for all changes\n"
         "\n"
         "  Changes are lost when miniOS shuts down.\n"
-        "==============================================\n"
+        f"{SEPARATOR}\n"
     )
 
 def os_user(user, password, max_attempts, opt=None, change=False):
@@ -96,72 +114,81 @@ def os_user(user, password, max_attempts, opt=None, change=False):
     return f"The user is {user}."
 
 def os_clear():
+    """Clear the terminal."""
     if os.name == "nt":
         os.system("cls")
         return
     os.system("clear")
 
 def os_sys(version):
-    return f"System is being run via Python, working correctly. Running miniOS version {version}"
+    """Display system information."""
+    return (
+        f"{SEPARATOR}\n"
+        f"{'miniOS SYSTEM'.center(WIDTH)}\n"
+        f"{SEPARATOR}\n"
+        "\n"
+        "  Status           Running\n"
+        "  Environment      Python\n"
+        f"  Version          {version} BETA\n"
+        "\n"
+        f"{SEPARATOR}\n"
+    )
 
 def os_clock(date=False):
+    """Display current time and date."""
     if date:
         current_date = datetime.now().strftime("%d.%m.%Y")
         return f"The current date is {current_date}"
     time = datetime.now().strftime("%H:%M:%S")
     return f"The current time is {time}"
 
-def verify_input(password, max_attempts=4, opt="u"):
+def verify_input(password, max_attempts=3, input_type="u"):
+    """Verify the current user's password."""
     for i in range(1, max_attempts + 1):
         entry = input(f"Enter your password ({i} out of {max_attempts} tries): ")
         if entry == password:
             print("Success")
             for i in range(1, max_attempts + 1):
                 value = input("Enter the intended value: ")
-                if opt == "u":
+                if input_type == "u":
                     validation = validate_user(value)
-                if opt == "p":
+                if input_type == "p":
                     validation = validate_password(value)
                 if validation:
                     for i in range(1, max_attempts + 1):
-                        attempt = input(f"Two authenthication, confirm the entered value ({i} out of {max_attempts} tries): ")
+                        attempt = input(f"Confirm the entered value ({i} out of {max_attempts} tries): ")
                         if value == attempt:
                             print("Success.")
                             return value
                     return False
                 else:
-                    if opt == "u":
-                        print("User must be at least 3 to 16 characters long, and must only contain letters, numbers and '_'")
+                    if input_type == "u":
+                        print("Username must be between 3 and 16 characters long and contain only letters, numbers and underscores.")
                         continue
-                    else:
-                        print("Password must be atleast 8 characters long, and must contain one uppercase letter, one lowercase letter, and one digit.")
-                        continue
+                    print("Password must be at least 8 characters long, and must contain one uppercase letter, one lowercase letter, and one digit.")
+                    continue
             return False
     return False
 
 def validate_user(user):
+    """Check whether a user meets all requirements."""
     return 3 <= len(user) <= 16 and user.replace("_", "").isalnum()
 
 def validate_password(password):
-    oneupper = False
-    onelower = False
-    onedigit = False
-    if len(password) >= 8:
-        for i in password:
-            if i.isupper():
-                oneupper = True
-            if i.islower():
-                onelower = True
-            if i.isdigit():
-                onedigit = True
-    return oneupper and onelower and onedigit
+    """Check whether a password meets all requirements."""
+    return (
+        len(password) >= 8 
+        and any(char.isupper() for char in password) 
+        and any(char.islower() for char in password) 
+        and any(char.isdigit() for char in password)
+    )
     
 def os_help():
     return (
         "\n"
-        "==============================================\n"
-        f"             miniOS {VERSION} BETA\n"
-        "==============================================\n"
+        f"{SEPARATOR}\n"
+        f"{f'miniOS {VERSION} BETA'.center(WIDTH)}\n"
+        f"{SEPARATOR}\n"
         "\n"
         "SYSTEM\n"
         "  os.info                  Show OS information\n"
@@ -183,9 +210,9 @@ def os_help():
         "  os.clear                 Clear terminal\n"
         "  end                      Shut down miniOS\n"
         "\n"
-        "==============================================\n"
+        f"{SEPARATOR}\n"
         "  12 available commands\n"
-        "==============================================\n"
+        f"{SEPARATOR}\n"
     )
 
 if __name__ == "__main__":

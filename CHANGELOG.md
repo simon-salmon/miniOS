@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.1-beta — 2026-12-22
+
+- Centred five terminal headings and standardised the separators.
+- Reduced the retry limit from six to three for each step of an account change.
+- Simplified password validation while keeping the eight-character minimum.
+- Fixed the username retry branch and prevented imports from starting the prompt.
+- Updated the test suite for three attempts and independent confirmation counters.
+
 ## v0.2.0-beta — 2026-12-21
 
 First packaged beta of miniOS. Run the simulator locally with Python 3 and explore all 12 commands through `os.help`.
